@@ -18,5 +18,30 @@ Implement a server-side application fulfilling the requirements below. You can u
 
 
 ## Notes from tutorial:
+# Deadline is extended for two weeks!
+
+What is new here? -> A Database. We can use SQLite, because it does not require installing any softwarte? It will be run with the same process os our application.
+We need to have at least two tables , connected with foreign key. We will have common values.
+We need to have a code for initialization of the database with showing the functionality of it running from the app.
+
+In the view we should have buttons with links redirecting them to proper pages.
+
+We need to have a way to create new rows in the database.
+
+In controller we should have data validation and if data is valid we need to insert this into database. A tricky part is that we need to fetch from dictionary table available options in it and we need to create a drop down (select) option for user to chose proper field. **We cannot user to enter foreign key, but only select proper option from the drop-down list**
+
+Add -> another views is the best way.
+
+Edit the existing row -> It should show similar form for creation of the new object. However, we need to show the current state of the data. And also selected proper option of dictionary data. **We should treat everyone as admin. We don't need to log in into app (Authentication is not part of this task. )**
+
+Deletion of row -> We can show new view with the confirmation *Are you sure you want to delete?* or we can do as model window on the same page (a little bit more difficult).
+On confirmation we should display which object we are deleting.
+
+SUBJECT OF DICTIONARY AND ENTRIES SHOULD BE REASONABLE -> MAKE SENSE
+
+- Password = we could store normally edit it etc. Later on it will be with hashing
+- Scripts should be created in a way that they not harm the database.
+- Recommendation: do this is in small steps.
 
 ## Useful links:
+- [](https://www.npmjs.com/package/sqlite3)
