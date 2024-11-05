@@ -44,4 +44,5 @@ SUBJECT OF DICTIONARY AND ENTRIES SHOULD BE REASONABLE -> MAKE SENSE
 - Recommendation: do this is in small steps.
 
 ## Useful links:
-- [Sql3 Lite](https://www.npmjs.com/package/sqlite3)
+- [Sql3 Lite](https://www.npmjs.com/package/sqlite3)/[Another documentation](https://nodejs.org/api/sqlite.html)
+- [Creating Sctipts](https://stackoverflow.com/questions/36433461/how-to-add-a-custom-script-to-package-json-that-runs-a-javascript-file)
