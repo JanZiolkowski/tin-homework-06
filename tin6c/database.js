@@ -11,7 +11,7 @@ const db = new sqlite3.Database('tin6.db');
         db.run(createLoremSql);
 
         const insertSql = `
-        INSERT INTO lorem (id,info) VALUES (?,?)
+        INSERT OR IGNORE INTO lorem (id,info) VALUES (?,?)
         `;
 
         const stmt = db.prepare(insertSql);

@@ -44,4 +44,4 @@ SUBJECT OF DICTIONARY AND ENTRIES SHOULD BE REASONABLE -> MAKE SENSE
 - Recommendation: do this is in small steps.
 
 ## Useful links:
-- [](https://www.npmjs.com/package/sqlite3)
+- [Sql3 Lite](https://www.npmjs.com/package/sqlite3)
