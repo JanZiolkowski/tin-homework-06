@@ -1,13 +1,12 @@
 body{
     overflow: auto; /* Adds scroll bar for the page*/
     min-height: 98vh; /*Why i need my view height to be 98 not to have a scroll bar?*/
-    display: grid;
-    grid-template-rows: auto 1fr auto  ;
     background: linear-gradient(180deg,#EAF2FE,lightblue);
     font-family: 'Courier New', Courier, monospace;
     font-size: 14px;
     color: rgb(67, 0, 0);
     text-align: center;
+    align-items: center;
     justify-items: center;
 }
 
@@ -19,6 +18,7 @@ footer{
     font-size: 1.1em;
     color: whitesmoke;
     margin-bottom: 1vh;
+    align-self: end;
 }
 
 ::-webkit-scrollbar {

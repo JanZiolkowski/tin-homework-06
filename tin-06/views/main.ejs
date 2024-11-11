@@ -9,6 +9,9 @@
 
     <header><%= table %> Table:</header>
     <main>
+        <form action="/addPatient" method="get">
+            <button type="submit" id="add_button"></button>
+        </form>
         <table>
             <thead>
                 <tr>
@@ -26,11 +29,24 @@
                     <% for(let field in record){%>
                     <td> <%= record[field] %> </td>
                     <%}%>
+                <td>
+                    <form action="/editPatient" method="get">
+                        <input type="hidden" name="idPatient" value="<%= record['idPatient']%>">
+                        <button type="submit" id="remove_button"></button>
+                    </form>
+                </td>
+                <td>
+                    <form action="/removePatient" method="get">
+                        <input type="hidden" name="idPatient" value="<%= record['idPatient']%>">
+                        <button type="submit" id="edit_button"></button>
+                    </form>
+                </td>
                 </tr>
                     <%}%>
+
             </tbody>
         </table>
     </main>
-    <footer></footer>
+    <footer><p>Copyright © Jan Ziółkowski All Rights Reserved</p></footer>
 </body>
 </html>
