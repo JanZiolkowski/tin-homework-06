@@ -1,8 +1,8 @@
 var express = require('express');
 var router = express.Router();
 
-router.get('/',(req,res)=>{
-    res.render('main', {title: 'Main Page'})
-});
+const mainController = require('../controllers/mainController')
+
+router.get('/',mainController.showMainPage);
 
 module.exports = router;
