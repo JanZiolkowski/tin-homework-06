@@ -1,0 +1,41 @@
+body{
+    overflow: auto; /* Adds scroll bar for the page*/
+    min-height: 98vh; /*Why i need my view height to be 98 not to have a scroll bar?*/
+    display: grid;
+    grid-template-rows: auto 1fr auto  ;
+    background: linear-gradient(180deg,#EAF2FE,lightblue);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    color: rgb(67, 0, 0);
+    text-align: center;
+    justify-items: center;
+}
+
+footer{
+    text-align: center;
+    width: 50%;
+    border-radius: 55em;
+    background-color: #00d4ff;
+    font-size: 1.1em;
+    color: whitesmoke;
+    margin-bottom: 1vh;
+}
+
+::-webkit-scrollbar {
+    width: 1em;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 1em;
+}
+
+::-webkit-scrollbar-thumb {
+    background: lightsteelblue;
+    border-radius: 1em;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #B4B2D6;
+    border-radius: 1em;
+}
