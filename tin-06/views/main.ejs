@@ -2,22 +2,32 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title></title>
-    <link rel="stylesheet" href="../public/stylesheets/style.css" type="text/css">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/pagestyle.css" type="text/css">
 </head>
 <body>
-    <header></header>
+
+    <header><%= table %> Table:</header>
     <main>
         <table>
             <thead>
                 <tr>
-                    <th></th>
+                    <% for (var header of headers){ %>
+                    <th> <%= header %> </th>
+                    <%}%>
+<!-- Two empty headers for button rows-->
+                <th></th>
+                <th></th>
                 </tr>
             </thead>
             <tbody>
+                <% for (var record of patients){ %>
                 <tr>
-                    <td></td>
+                    <% for(let field in record){%>
+                    <td> <%= record[field] %> </td>
+                    <%}%>
                 </tr>
+                    <%}%>
             </tbody>
         </table>
     </main>

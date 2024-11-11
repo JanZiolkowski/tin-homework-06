@@ -3,7 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
-var db = require('./database/database');
+// var db = require('./database/database');
 var exemplaryRouter = require('./routes/index1');
 var usersRouter = require('./routes/users');
 

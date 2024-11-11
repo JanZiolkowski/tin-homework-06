@@ -1,6 +1,16 @@
 const sqlite3 = require('sqlite3').verbose();
 const db = new sqlite3.Database('tin6.db');
 
+const insertOnePatient = function (db){
+    const insertPatientSql = `
+        INSERT OR IGNORE INTO patient (idPatient,idBloodType,name,surname,birthDate,PESEL) VALUES (1, 1, 'John', 'Doe', '1980-05-15', '12345678901')
+               `;
+
+    const stmt_patients = db.prepare(insertPatientSql);
+
+    stmt_patients.run();
+    stmt_patients.finalize();
+}
     db.serialize(()=>
     {
         const createBloodTypeSql = `CREATE TABLE IF NOT EXISTS blood_type (
@@ -25,7 +35,7 @@ const db = new sqlite3.Database('tin6.db');
         stmt.finalize();
 
         const createPatientSql = `CREATE TABLE IF NOT EXISTS patient (
-    idPateint integer NOT NULL CONSTRAINT patient_pk PRIMARY KEY,
+    idPatient integer NOT NULL CONSTRAINT patient_pk PRIMARY KEY,
     idBloodType integer NOT NULL,
     name varchar(255) NOT NULL,
     surname varchar(255) NOT NULL,
@@ -35,7 +45,11 @@ const db = new sqlite3.Database('tin6.db');
     REFERENCES blood_type (idBloodType)
 )`
         db.run(createPatientSql);
-        console.log("initialization_complete")
+
+        insertOnePatient(db);
+
     })
+
+
 
 module.exports = db;
