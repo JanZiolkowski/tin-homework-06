@@ -4,7 +4,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
-var examplaryRouter = require('./routes/index1');
+var exemplaryRouter = require('./routes/index1');
 var usersRouter = require('./routes/users');
 
 var app = express();
@@ -22,7 +22,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/',mainRouter);
-app.use('/emxplary', examplaryRouter);
+app.use('/exemplary', exemplaryRouter);
 app.use('/users', usersRouter);
 
 // catch 404 and forward to error handler
