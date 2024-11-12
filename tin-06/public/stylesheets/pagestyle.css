@@ -8,17 +8,22 @@ body{
     text-align: center;
     align-items: center;
     justify-items: center;
-}
 
+}
+header{
+    color: black;
+    border-radius: 10px;
+    border-color: black;
+}
 footer{
     text-align: center;
     width: 50%;
     border-radius: 55em;
     background-color: #00d4ff;
     font-size: 1.1em;
-    color: whitesmoke;
-    margin-bottom: 1vh;
-    align-self: end;
+    color: black;
+    padding: 0.3vh;
+
 }
 
 ::-webkit-scrollbar {

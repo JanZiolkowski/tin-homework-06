@@ -1,0 +1,31 @@
+button{
+    border-radius: 30px;
+    padding: 5px 10px 5px 10px;
+    color: whitesmoke;
+}
+td, th {
+     border: 1px solid #dddddd;
+    padding: 5px;
+}
+th.obsolete{
+    border: none;
+}
+
+tr:nth-child(even) {
+    background-color: #dddddd;
+}
+
+button#add_button{
+    background-color: green;
+    border-color: green;
+}
+
+button#edit_button{
+    background-color: red;
+    border-color: red;
+}
+
+button#remove_button{
+    background-color: lightgreen;
+    border-color: lightgreen;
+}
