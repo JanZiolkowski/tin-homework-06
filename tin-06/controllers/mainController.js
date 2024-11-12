@@ -13,7 +13,7 @@ const showMainPage = (req, res) => {
             if (data.length !== 0) {
                 records = data;
                 for (let header in records[0]) {
-                    headers.push(header);
+                    headers.push(header.slice(0,1).toUpperCase()+header.slice(1));
                 }
             }
         }
