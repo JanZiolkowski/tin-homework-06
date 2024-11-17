@@ -3,20 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <title><%= title %></title>
-    <link rel="stylesheet" href="public/stylesheets/pagestyle.css" type="text/css">
-    <link rel="stylesheet" href="public/stylesheets/main-table.css" type="text/css">
+    <link rel="stylesheet" href="/stylesheets/pagestyle.css" type="text/css">
+    <link rel="stylesheet" href="/stylesheets/form-style.css" type="text/css">
 </head>
 <body>
     <header><%= header %> :</header>
     <main>
-        <form method="post" action="/">
-            <input type = "text" name="name">
-            <input type = "text" name="surname">
-            <input type = "text" name="birth_date">
-            <input type = "text" name="pesel">
-            <select>
-                <option></option>
+        <form method="post" action="/addPatient">
+            <label for="name">Name:</label>
+            <input type = "text" name="name" id="name" value="<%= credentials.Name %>" class="<%= errors.name !=null ? 'current-error' : '' %>">
+            <span class="error-display"><%= errors.name %></span>
+            <label for="surname">Surname:</label>
+            <input type = "text" name="surname" id="surname" value="<%= credentials.Surname %>" class="<%= errors.surname !=null ? 'current-error' : '' %>">
+            <span class="error-display"><%= errors.surname %></span>
+            <label for="birth_date">Birth Date:</label>
+            <input type = "date" name="birth_date" id="birth_date" value="<%= credentials.BirthDate %>" class="<%= errors.birth_date !=null ? 'current-error' : '' %>">
+            <span class="error-display"><%= errors.birth_date %></span>
+            <label for="pesel">PESEL:</label>
+            <input type = "text" name="pesel" id="pesel" value="<%= credentials.Pesel %>" class="<%= errors.pesel !=null ? 'current-error' : '' %>">
+            <span class="error-display"><%= errors.pesel %></span>
+            <label for="blood_type">Blood Type::</label>
+            <select name="blood_type" id="blood_type" class="<%= errors.blood_type !=null ? 'current-error' : '' %>">
+                <% for (var option in blood_type_options){ %>
+                <option value="<%= option %>" <%= credentials.BloodType===option ? 'selected' : '' %>><%= blood_type_options[option] %></option>
+                    <%}%>
             </select>
+            <span class="error-display"><%= errors.blood_type %></span>
+            <button name="input" type="submit" id="send">Add Patient</button>
+            <span></span>
         </form>
     </main>
     <footer><p>Copyright © Jan Ziółkowski All Rights Reserved</p></footer>

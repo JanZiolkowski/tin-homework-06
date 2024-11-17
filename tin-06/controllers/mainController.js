@@ -8,8 +8,6 @@ const showMainPage = (req, res) => {
         if (err) {
             console.log("OH NO ERROR:" + err);
         } else {
-            console.log(data);
-            console.log(data.length)
             if (data.length !== 0) {
                 records = data;
                 for (let header in records[0]) {
@@ -21,5 +19,103 @@ const showMainPage = (req, res) => {
     });
 
 }
+const showInitialAddForm = (req,res)=>{
+    let blood_type_options={}
+    bloodTypeRepo.getAllBloodTypes((err, data) => {
+        if (err) {
+            console.log("OH NO ERROR:" + err);
+        } else {
+            for(option in data){
+                blood_type_options[option]=data[option]['bloodType'];
+                console.log(data[option])
+            }
+        }
 
-module.exports = { showMainPage : showMainPage }
+    res.render('formPatient',{title: "Add Patient Form", header: "Form", errors: {}, credentials  : {},blood_type_options:blood_type_options});
+    });
+}
+const showAddForm = (req, res) => {
+
+
+
+    let formPass = true;
+    let errors = {}
+    let credentials = {}
+    const validate_names = (name_variable) => {
+        return name_variable.match(/^[A-Z][a-z]+$/);
+    }; //Lambda expression for matching the fist name and surnames
+    // this regex may be possible for polish /^[A-ZĄĆĘŁŃÓŚŻŹ][a-ząćęłńóśżź]+$/
+    const validate_birthDate = (birthDate)=>{
+        return birthDate.match(/^\d\d\d\d-\d\d-\d\d$/);
+    };
+    const validate_pesel = (pesel) =>{
+        return pesel.match(/^\d{11}$/);
+    };
+
+    const {name,surname,birth_date,pesel,blood_type,blood_type_options} = req.body;
+
+    if(!validate_names(name)){
+        errors['name']="Please provide first name starting with capital letter!";
+        formPass=false;
+    }else{
+        credentials['Name']=name;
+        errors['name']=null;
+    }
+
+    if(!validate_names(surname)){
+        errors['surname']="Please provide surname starting with capital letter!";
+        formPass=false;
+    }else{
+        credentials['Surname']=surname;
+        errors['surname']=null;
+    }
+
+    if(!validate_birthDate(birth_date)){
+        errors['birth_date']="Please provide valid date format!";
+        formPass=false;
+    }else{
+        credentials['BirthDate']=birth_date;
+        errors['birth_date']=null;
+    }
+    if(!validate_pesel(pesel)){
+        errors['pesel']="Please provide pesel number containing 11 digits!";
+        formPass=false;
+    }else{
+        credentials['Pesel']=pesel;
+        errors['pesel']=null;
+    }
+
+    if(!validate_pesel(pesel)){
+        errors['pesel']="Please provide pesel number containing 11 digits!";
+        formPass=false;
+    }else{
+        credentials['Pesel']=pesel;
+        errors['pesel']=null;
+    }
+
+    if(formPass){
+        //todo: redirection
+        //res.render('formPatient',{title: "Add Patient Form", header: "Form", errors: errors, credentials  : credentials,blood_type_options:blood_type_options});
+    }else{
+        let blood_type_options={}
+        bloodTypeRepo.getAllBloodTypes((err, data) => {
+            if (err) {
+                console.log("OH NO ERROR:" + err);
+            } else {
+                for(option in data){
+                    blood_type_options[option]=data[option]['bloodType'];
+                }
+            }
+
+            for (blood_opt in blood_type_options){
+                if(blood_opt===blood_type){
+                    credentials["BloodType"]=blood_opt;
+                }
+            }
+        res.render('formPatient',{title: "Add Patient Form", header: "Form", errors: errors, credentials  : credentials,blood_type_options:blood_type_options});
+        });
+    }
+
+}
+
+module.exports = { showMainPage : showMainPage ,showInitialAddForm:showInitialAddForm, showAddForm : showAddForm}

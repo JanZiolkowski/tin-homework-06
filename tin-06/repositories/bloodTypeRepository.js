@@ -1,3 +1,8 @@
 const db = require('../database/database')
 
-module.exports;
+const getAllBloodTypes = (callback) => {
+    const sqlString = `SELECT idBloodType, bloodTYpe FROM blood_type`
+    db.all(sqlString,[],callback)
+}
+
+module.exports = {getAllBloodTypes};
