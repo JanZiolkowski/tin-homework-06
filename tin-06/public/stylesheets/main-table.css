@@ -4,7 +4,7 @@ button{
     color: whitesmoke;
 }
 td, th {
-     border: 1px solid #dddddd;
+     border: 2px solid #0f8f90 ;
     padding: 5px;
 }
 th.obsolete{
@@ -12,12 +12,13 @@ th.obsolete{
 }
 
 tr:nth-child(even) {
-    background-color: #dddddd;
+    background-color: #65f773;
 }
 
 button#add_button{
     background-color: green;
     border-color: green;
+
 }
 
 button#edit_button{
