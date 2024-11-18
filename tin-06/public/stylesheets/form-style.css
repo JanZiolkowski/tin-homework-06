@@ -1,6 +1,6 @@
 body{
     display: grid;
-    grid-template-rows: 20% 70% 5% 10%;
+    grid-template-rows: 20% 70% 5% 5%;
 }
 main{
     grid-row-start:2;
@@ -9,9 +9,10 @@ main{
 form{
     display: flex;
     flex-direction: column;
+
 }
 label{
-    font-size: 1.2em;
+    font-size: 1.3em;
 }
 input, select ,button{
     padding: 10px 20px;
@@ -41,7 +42,7 @@ span.error-display{
     color: darkred;
     font-weight: bold;
     padding: 5px;
-    font-size: 14px;
+    font-size: 1.1em;
 
 }
 footer{
