@@ -1,5 +1,17 @@
 const patientsRepo = require('../repositories/patientRepository');
 const bloodTypeRepo = require('../repositories/bloodTypeRepository');
+//Proper validation lambda expressions
+const validate_names = (name_variable) => {
+    return name_variable.match(/^[A-Z][a-z]+$/);
+}; //Lambda expression for matching the fist name and surnames
+// this regex may be possible for polish /^[A-ZĄĆĘŁŃÓŚŻŹ][a-ząćęłńóśżź]+$/
+const validate_birthDate = (birthDate)=>{
+    return birthDate.match(/^\d\d\d\d-\d\d-\d\d$/);
+};
+const validate_pesel = (pesel) =>{
+    return pesel.match(/^\d{11}$/);
+};
+
 const showMainPage = (req, res) => {
 
     let records = [];
@@ -31,7 +43,7 @@ const showInitialAddForm = (req,res)=>{
             }
         }
 
-    res.render('formPatient',{title: "Add Patient Form", header: "Form", errors: {}, credentials  : {},blood_type_options:blood_type_options});
+    res.render('formPatient',{title: "Add Patient Form", header: "Form - Create New Patient", errors: {}, credentials  : {},blood_type_options:blood_type_options});
     });
 }
 const showAddForm = (req, res) => {
@@ -39,16 +51,6 @@ const showAddForm = (req, res) => {
     let formPass = true;
     let errors = {}
     let credentials = {}
-    const validate_names = (name_variable) => {
-        return name_variable.match(/^[A-Z][a-z]+$/);
-    }; //Lambda expression for matching the fist name and surnames
-    // this regex may be possible for polish /^[A-ZĄĆĘŁŃÓŚŻŹ][a-ząćęłńóśżź]+$/
-    const validate_birthDate = (birthDate)=>{
-        return birthDate.match(/^\d\d\d\d-\d\d-\d\d$/);
-    };
-    const validate_pesel = (pesel) =>{
-        return pesel.match(/^\d{11}$/);
-    };
 
     const {name,surname,birth_date,pesel,blood_type} = req.body;
 
@@ -117,7 +119,7 @@ const showAddForm = (req, res) => {
                     credentials["BloodType"]=blood_opt;
                 }
             }
-        res.render('formPatient',{title: "Add Patient Form", header: "Form", errors: errors, credentials  : credentials,blood_type_options:blood_type_options});
+        res.render('formPatient',{title: "Add Patient Form", header: "Form - Create New Patient", errors: errors, credentials  : credentials,blood_type_options:blood_type_options});
         });
     }
 
@@ -130,7 +132,6 @@ const showRemovePage = (req, res) => {
             console.log("OH NO ERROR WITH EXTRACTING PATIENT: "+ err)
         }else{
             if (patient) {
-                console.log("Patient found:", patient);
                 res.render('removePatient',{title: "Patient Removal Page", header:"Remove confirmation:", patient:patient})
             } else {
                 console.log("No patient found with the given ID.");
@@ -154,4 +155,115 @@ const removePatient = (req,res) => {
     }},patientID);
 }
 
-module.exports = { showMainPage : showMainPage ,showInitialAddForm:showInitialAddForm, showAddForm : showAddForm,showRemovePage:showRemovePage,removePatient:removePatient}
+const showInitialEditForm = (req,res)=>{
+    let blood_type_options={}
+    bloodTypeRepo.getAllBloodTypes((err, data) => {
+        if (err) {
+            console.log("OH NO ERROR:" + err);
+        } else {
+            for(option in data){
+                blood_type_options[option]=data[option]['bloodType'];
+                console.log(data[option])
+            }
+        }
+        patientsRepo.getPatientById((err,patient)=>{
+            if(err){
+                console.log("OH NO ERROR WITH EXTRACTING PATIENT: "+ err)
+            }else{
+                if (patient) {
+                    res.render('editFormPatient',{title: "Edit Patient Form", header: "Form - Edit Existing Patient", errors: {}, credentials  : {
+                        Name: patient["name"], Surname:patient["surname"],BirthDate:patient["Birth Date"],Pesel:patient["PESEL"],BloodType:patient["Blood Type"]
+                        },blood_type_options:blood_type_options});
+                } else {
+                    console.log("No patient found with the given ID.");
+                    //todo: redirection if not found patient with proper id
+
+                }
+            }
+        },req.query['idPatient'])
+
+    });
+}
+
+const showEditForm = (req, res) => {
+
+    let formPass = true;
+    let errors = {}
+    let credentials = {}
+
+
+    const {name,surname,birth_date,pesel,blood_type} = req.body;
+
+    if(!validate_names(name)){
+        errors['name']="Please provide first name starting with capital letter!";
+        formPass=false;
+    }else{
+        credentials['Name']=name;
+        errors['name']=null;
+    }
+
+    if(!validate_names(surname)){
+        errors['surname']="Please provide surname starting with capital letter!";
+        formPass=false;
+    }else{
+        credentials['Surname']=surname;
+        errors['surname']=null;
+    }
+
+    if(!validate_birthDate(birth_date)){
+        errors['birth_date']="Please provide valid date format!";
+        formPass=false;
+    }else{
+        credentials['BirthDate']=birth_date;
+        errors['birth_date']=null;
+    }
+    if(!validate_pesel(pesel)){
+        errors['pesel']="Please provide pesel number containing 11 digits!";
+        formPass=false;
+    }else{
+        credentials['Pesel']=pesel;
+        errors['pesel']=null;
+    }
+
+    if(!validate_pesel(pesel)){
+        errors['pesel']="Please provide pesel number containing 11 digits!";
+        formPass=false;
+    }else{
+        credentials['Pesel']=pesel;
+        errors['pesel']=null;
+    }
+
+    if(formPass){
+
+        patientsRepo.updatePatient((err,feedback)=>{
+            if (err) {
+                console.log("OH NO INSERTION ERROR:" + err);
+            } else {
+                console.log(feedback);
+
+            }},[blood_type,name,surname,birth_date,pesel]);
+
+        res.redirect('/');
+    }else{
+        let blood_type_options={}
+        bloodTypeRepo.getAllBloodTypes((err, data) => {
+            if (err) {
+                console.log("OH NO ERROR:" + err);
+            } else {
+                for(option in data){
+                    blood_type_options[option]=data[option]['bloodType'];
+                }
+            }
+
+            for (blood_opt in blood_type_options){
+                if(blood_opt===blood_type){
+                    credentials["BloodType"]=blood_opt;
+                }
+            }
+            res.render('formPatient',{title: "Add Patient Form", header: "Form - Create New Patient", errors: errors, credentials  : credentials,blood_type_options:blood_type_options});
+        });
+    }
+
+}
+
+module.exports = { showMainPage : showMainPage ,showInitialAddForm:showInitialAddForm, showAddForm : showAddForm,showRemovePage:showRemovePage,removePatient:removePatient,showInitialEditForm:showInitialEditForm}
