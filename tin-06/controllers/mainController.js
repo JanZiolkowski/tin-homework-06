@@ -36,8 +36,6 @@ const showInitialAddForm = (req,res)=>{
 }
 const showAddForm = (req, res) => {
 
-
-
     let formPass = true;
     let errors = {}
     let credentials = {}
@@ -52,7 +50,7 @@ const showAddForm = (req, res) => {
         return pesel.match(/^\d{11}$/);
     };
 
-    const {name,surname,birth_date,pesel,blood_type,blood_type_options} = req.body;
+    const {name,surname,birth_date,pesel,blood_type} = req.body;
 
     if(!validate_names(name)){
         errors['name']="Please provide first name starting with capital letter!";
@@ -94,8 +92,15 @@ const showAddForm = (req, res) => {
     }
 
     if(formPass){
-        //todo: redirection
-        //res.render('formPatient',{title: "Add Patient Form", header: "Form", errors: errors, credentials  : credentials,blood_type_options:blood_type_options});
+
+        patientsRepo.insertNewPatient((err,feedback)=>{
+            if (err) {
+                console.log("OH NO INSERTION ERROR:" + err);
+            } else {
+                console.log(feedback);
+
+        }},[blood_type,name,surname,birth_date,pesel]);
+        res.redirect('/');
     }else{
         let blood_type_options={}
         bloodTypeRepo.getAllBloodTypes((err, data) => {

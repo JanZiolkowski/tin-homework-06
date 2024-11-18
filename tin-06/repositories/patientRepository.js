@@ -6,5 +6,9 @@ const getAllPatients = (callback) => {
     db.all(sqlString,[],callback);
 
 }
-
-module.exports = {getAllPatients};
+const insertNewPatient = (callback,params)=>{
+    const insertPatientString = `INSERT INTO patient (idBloodType,name,surname,birthDate,PESEL) VALUES (?,?,?,?,?)`;
+    const stmt = db.prepare(insertPatientString)
+    stmt.run(params,callback);
+}
+module.exports = {getAllPatients,insertNewPatient};
