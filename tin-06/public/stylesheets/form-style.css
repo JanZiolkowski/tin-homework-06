@@ -1,6 +1,6 @@
 body{
     display: grid;
-    grid-template-rows: 20% 70% 5% 5%;
+    grid-template-rows: 10% 80% 5% 5%;
 }
 main{
     grid-row-start:2;
