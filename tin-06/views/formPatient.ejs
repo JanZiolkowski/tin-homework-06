@@ -9,7 +9,7 @@
 <body>
     <header><%= header %> :</header>
     <main>
-        <form method="post" action="/addPatient">
+        <form method="post" action="/addPatient" >
             <label for="name">Name:</label>
             <input type = "text" name="name" id="name" value="<%= credentials.Name %>" class="<%= errors.name !=null ? 'current-error' : '' %>">
             <span class="error-display"><%= errors.name %></span>

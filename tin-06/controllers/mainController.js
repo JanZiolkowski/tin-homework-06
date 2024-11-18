@@ -39,7 +39,6 @@ const showInitialAddForm = (req,res)=>{
         } else {
             for(option in data){
                 blood_type_options[option]=data[option]['bloodType'];
-                console.log(data[option])
             }
         }
 
@@ -85,13 +84,6 @@ const showAddForm = (req, res) => {
         errors['pesel']=null;
     }
 
-    if(!validate_pesel(pesel)){
-        errors['pesel']="Please provide pesel number containing 11 digits!";
-        formPass=false;
-    }else{
-        credentials['Pesel']=pesel;
-        errors['pesel']=null;
-    }
 
     if(formPass){
 
@@ -135,7 +127,7 @@ const showRemovePage = (req, res) => {
                 res.render('removePatient',{title: "Patient Removal Page", header:"Remove confirmation:", patient:patient})
             } else {
                 console.log("No patient found with the given ID.");
-                //todo: redirection if not found patient with proper id
+
 
             }
         }
@@ -163,17 +155,18 @@ const showInitialEditForm = (req,res)=>{
         } else {
             for(option in data){
                 blood_type_options[option]=data[option]['bloodType'];
-                console.log(data[option])
+
             }
         }
         patientsRepo.getPatientById((err,patient)=>{
             if(err){
                 console.log("OH NO ERROR WITH EXTRACTING PATIENT: "+ err)
             }else{
+                let original = {
+                    Name: patient["name"], Surname:patient["surname"],BirthDate:patient["Birth Date"],Pesel:patient["PESEL"],BloodType:patient["Blood Type"],IdPatient:req.query['idPatient']
+                }
                 if (patient) {
-                    res.render('editFormPatient',{title: "Edit Patient Form", header: "Form - Edit Existing Patient", errors: {}, credentials  : {
-                        Name: patient["name"], Surname:patient["surname"],BirthDate:patient["Birth Date"],Pesel:patient["PESEL"],BloodType:patient["Blood Type"]
-                        },blood_type_options:blood_type_options});
+                    res.render('editFormPatient',{title: "Edit Patient Form", header: "Form - Edit Existing Patient", errors: {}, credentials  : original,blood_type_options:blood_type_options,original:original});
                 } else {
                     console.log("No patient found with the given ID.");
                     //todo: redirection if not found patient with proper id
@@ -190,13 +183,16 @@ const showEditForm = (req, res) => {
     let formPass = true;
     let errors = {}
     let credentials = {}
+    let original = {}
 
-
-    const {name,surname,birth_date,pesel,blood_type} = req.body;
-
+    const {name,surname,birth_date,pesel,blood_type,original_Name,original_Surname,original_BirthDate,original_Pesel,original_BloodType,original_IdPatient,input} = req.body;
     if(!validate_names(name)){
         errors['name']="Please provide first name starting with capital letter!";
         formPass=false;
+        if(input==='1'){
+            credentials['Name']=original_Name;
+        }
+
     }else{
         credentials['Name']=name;
         errors['name']=null;
@@ -205,6 +201,9 @@ const showEditForm = (req, res) => {
     if(!validate_names(surname)){
         errors['surname']="Please provide surname starting with capital letter!";
         formPass=false;
+        if(input==='1'){
+            credentials['Surname']=original_Surname;
+        }
     }else{
         credentials['Surname']=surname;
         errors['surname']=null;
@@ -213,6 +212,10 @@ const showEditForm = (req, res) => {
     if(!validate_birthDate(birth_date)){
         errors['birth_date']="Please provide valid date format!";
         formPass=false;
+        if(input==='1'){
+            credentials['BirthDate']=original_BirthDate;
+        }
+
     }else{
         credentials['BirthDate']=birth_date;
         errors['birth_date']=null;
@@ -220,19 +223,23 @@ const showEditForm = (req, res) => {
     if(!validate_pesel(pesel)){
         errors['pesel']="Please provide pesel number containing 11 digits!";
         formPass=false;
+        if(input==='1'){
+            credentials['Pesel']=original_Pesel;
+        }
+
     }else{
         credentials['Pesel']=pesel;
         errors['pesel']=null;
     }
-
-    if(!validate_pesel(pesel)){
-        errors['pesel']="Please provide pesel number containing 11 digits!";
-        formPass=false;
-    }else{
-        credentials['Pesel']=pesel;
-        errors['pesel']=null;
+    if(input==="1"){
+        credentials['BloodType']=original_BloodType;
     }
-
+    original['Name']=original_Name;
+    original['Surname']=original_Surname;
+    original['BirthDate']=original_BirthDate;
+    original['Pesel']=original_Pesel;
+    original['BloodType']=original_BloodType;
+    original['IdPatient']=original_IdPatient;
     if(formPass){
 
         patientsRepo.updatePatient((err,feedback)=>{
@@ -241,7 +248,7 @@ const showEditForm = (req, res) => {
             } else {
                 console.log(feedback);
 
-            }},[blood_type,name,surname,birth_date,pesel]);
+            }},[blood_type,name,surname,birth_date,pesel,original['IdPatient']]);
 
         res.redirect('/');
     }else{
@@ -260,10 +267,16 @@ const showEditForm = (req, res) => {
                     credentials["BloodType"]=blood_opt;
                 }
             }
-            res.render('formPatient',{title: "Add Patient Form", header: "Form - Create New Patient", errors: errors, credentials  : credentials,blood_type_options:blood_type_options});
+            res.render('editFormPatient',{title: "Edit Patient Form", header: "Form - Edit Existing Patient", errors: errors, credentials  : credentials,blood_type_options:blood_type_options, original:original});
         });
     }
 
 }
 
-module.exports = { showMainPage : showMainPage ,showInitialAddForm:showInitialAddForm, showAddForm : showAddForm,showRemovePage:showRemovePage,removePatient:removePatient,showInitialEditForm:showInitialEditForm}
+module.exports = { showMainPage : showMainPage ,
+    showInitialAddForm:showInitialAddForm,
+    showAddForm : showAddForm,
+    showRemovePage:showRemovePage,
+    removePatient:removePatient,
+    showInitialEditForm:showInitialEditForm,
+    showEditForm:showEditForm}

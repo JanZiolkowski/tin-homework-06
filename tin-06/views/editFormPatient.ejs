@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/pagestyle.css" type="text/css">
+    <link rel="stylesheet" href="/stylesheets/form-style.css" type="text/css">
+</head>
+<body>
+<header><%= header %> :</header>
+<main>
+    <form method="post" action="/editPatient">
+        <label for="name">Name:</label>
+        <input type = "text" name="name" id="name" value="<%= credentials.Name %>" class="<%= errors.name !=null ? 'current-error' : '' %>">
+        <span class="error-display"><%= errors.name %></span>
+        <label for="surname">Surname:</label>
+        <input type = "text" name="surname" id="surname" value="<%= credentials.Surname %>" class="<%= errors.surname !=null ? 'current-error' : '' %>">
+        <span class="error-display"><%= errors.surname %></span>
+        <label for="birth_date">Birth Date:</label>
+        <input type = "date" name="birth_date" id="birth_date" value="<%= credentials.BirthDate %>" class="<%= errors.birth_date !=null ? 'current-error' : '' %>">
+        <span class="error-display"><%= errors.birth_date %></span>
+        <label for="pesel">PESEL:</label>
+        <input type = "text" name="pesel" id="pesel" value="<%= credentials.Pesel %>" class="<%= errors.pesel !=null ? 'current-error' : '' %>">
+        <span class="error-display"><%= errors.pesel %></span>
+        <label for="blood_type">Blood Type:</label>
+        <select name="blood_type" id="blood_type">
+            <% for (var option in blood_type_options){ %>
+                <option value="<%= option %>" <%= credentials.BloodType===blood_type_options[option] ? 'selected' : '' %>><%= blood_type_options[option] %></option>
+            <%}%>
+        </select>
+        <% for (original_value in original){%>
+        <input type="text" hidden id="<%=original_value%>>" name="original_<%= original_value%>" value="<%= original[original_value]%>">
+        <% }%>
+        <button name="input" type="submit" id="send" value="0">Edit Patient</button>
+        <button name="input" type="submit" id="send" value="1">Replace invalid data with original values</button>
+        <span class="error-display"><%= Object.keys(errors).length > 0 ? 'There is an error in the edition form!' : ''%></span>
+    </form>
+</main>
+<footer><p>Copyright © Jan Ziółkowski All Rights Reserved</p></footer>
+</body>
+</html>

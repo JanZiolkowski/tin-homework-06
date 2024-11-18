@@ -24,4 +24,10 @@ const removePatient = (callback,idPatient) => {
     const stmt = db.prepare(sqlString);
     stmt.run([idPatient],callback);
 }
-module.exports = {getAllPatients,insertNewPatient,getPatientById,removePatient:removePatient};
+
+const updatePatient = (callback,params) => {
+    const sqlString = `UPDATE patient SET idBloodType= ? , name = ?, surname = ?, birthDate = ?, PESEL = ? WHERE idPatient = ?;`
+    const stmt = db.prepare(sqlString);
+    stmt.run(params,callback);
+}
+module.exports = {getAllPatients,insertNewPatient,getPatientById,removePatient:removePatient,updatePatient:updatePatient};
