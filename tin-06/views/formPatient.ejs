@@ -22,15 +22,14 @@
             <label for="pesel">PESEL:</label>
             <input type = "text" name="pesel" id="pesel" value="<%= credentials.Pesel %>" class="<%= errors.pesel !=null ? 'current-error' : '' %>">
             <span class="error-display"><%= errors.pesel %></span>
-            <label for="blood_type">Blood Type::</label>
-            <select name="blood_type" id="blood_type" class="<%= errors.blood_type !=null ? 'current-error' : '' %>">
+            <label for="blood_type">Blood Type:</label>
+            <select name="blood_type" id="blood_type" >
                 <% for (var option in blood_type_options){ %>
                 <option value="<%= option %>" <%= credentials.BloodType===option ? 'selected' : '' %>><%= blood_type_options[option] %></option>
                     <%}%>
             </select>
-            <span class="error-display"><%= errors.blood_type %></span>
             <button name="input" type="submit" id="send">Add Patient</button>
-            <span></span>
+            <span class="error-display"><%= Object.keys(errors).length > 0 ? 'There is an error in the addition form!' : ''%></span>
         </form>
     </main>
     <footer><p>Copyright © Jan Ziółkowski All Rights Reserved</p></footer>
