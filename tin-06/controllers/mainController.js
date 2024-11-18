@@ -90,10 +90,8 @@ const showAddForm = (req, res) => {
         patientsRepo.insertNewPatient((err,feedback)=>{
             if (err) {
                 console.log("OH NO INSERTION ERROR:" + err);
-            } else {
-                console.log(feedback);
-
-        }},[blood_type,name,surname,birth_date,pesel]);
+            }
+            },[blood_type,name,surname,birth_date,pesel]);
         res.redirect('/');
     }else{
         let blood_type_options={}
@@ -140,11 +138,9 @@ const removePatient = (req,res) => {
     patientsRepo.removePatient((err,removalId)=>{
         if(err){
             console.log("OH NO ERROR WITH REMOVING PATIENT: "+ err)
-        }else{
-            console.log("Patient with id removed:", removalId);
-            res.redirect('/');
-
-    }},patientID);
+        }
+        res.redirect('/');
+            },patientID);
 }
 
 const showInitialEditForm = (req,res)=>{
@@ -245,10 +241,8 @@ const showEditForm = (req, res) => {
         patientsRepo.updatePatient((err,feedback)=>{
             if (err) {
                 console.log("OH NO INSERTION ERROR:" + err);
-            } else {
-                console.log(feedback);
-
-            }},[blood_type,name,surname,birth_date,pesel,original['IdPatient']]);
+            }
+            },[blood_type,name,surname,birth_date,pesel,original['IdPatient']]);
 
         res.redirect('/');
     }else{
