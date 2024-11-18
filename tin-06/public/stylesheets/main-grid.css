@@ -1,0 +1,8 @@
+body{
+    display:grid;
+    grid-template-rows: 15% 30% 40% 10%
+}
+footer{
+    grid-row-start: 4;
+    grid-row-end: 5;
+}
