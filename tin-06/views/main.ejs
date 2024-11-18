@@ -33,14 +33,14 @@
                     <%}%>
                 <td>
                     <form action="/editPatient" method="get">
-                        <input type="hidden" name="idPatient" value="<%= record['idPatient']%>">
-                        <button type="submit" id="remove_button">Edit Patient</button>
+                        <input type="hidden" name="idPatient" value="<%= record['id']%>">
+                        <button type="submit" id="edit_button">Edit Patient</button>
                     </form>
                 </td>
                 <td>
                     <form action="/removePatient" method="get">
-                        <input type="hidden" name="idPatient" value="<%= record['idPatient']%>">
-                        <button type="submit" id="edit_button">Remove Patient</button>
+                        <input type="hidden" name="idPatient" value="<%= record['id']%>">
+                        <button type="submit" id="remove_button">Remove Patient</button>
                     </form>
                 </td>
                 </tr>

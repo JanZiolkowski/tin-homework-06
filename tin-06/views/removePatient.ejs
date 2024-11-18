@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/pagestyle.css" type="text/css">
+    <link rel="stylesheet" href="/stylesheets/main-table.css" type="text/css">
+    <link rel="stylesheet" href="/stylesheets/removal-style.css" type="text/css">
+
+</head>
+<body>
+<header>
+    <%= header%>
+</header>
+<main>
+    <table>
+        <thead>
+            <tr>
+                <% for (var columnName in patient){ %>
+                <th>
+                <%= columnName %>
+                </th>
+                <%}%>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <% for (var columnName in patient){ %>
+                    <td>
+                        <%= patient[columnName] %>
+                    </td>
+                <%}%>
+            </tr>
+        </tbody>
+    </table>
+    <label>
+        Do you wish to remove this record?
+    </label>
+    <div>
+        <form method="post" action="/removePatient">
+            <input type="hidden" name="idPatient" value="<%= patient['id']%>">
+            <button id="add_button" type="submit">Yes</button>
+        </form>
+        <form method="get" action="/">
+            <button id="remove_button" type="submit">No, return to main table.</button>
+        </form>
+    </div>
+</main>
+<footer>
+    <p>&copy; Jan Ziółkowski All Rights Reserved</p>
+</footer>
+</body>

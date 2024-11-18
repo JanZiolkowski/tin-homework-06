@@ -123,4 +123,35 @@ const showAddForm = (req, res) => {
 
 }
 
-module.exports = { showMainPage : showMainPage ,showInitialAddForm:showInitialAddForm, showAddForm : showAddForm}
+const showRemovePage = (req, res) => {
+    let patientID= req.query['idPatient'];
+    patientsRepo.getPatientById((err,patient)=>{
+        if(err){
+            console.log("OH NO ERROR WITH EXTRACTING PATIENT: "+ err)
+        }else{
+            if (patient) {
+                console.log("Patient found:", patient);
+                res.render('removePatient',{title: "Patient Removal Page", header:"Remove confirmation:", patient:patient})
+            } else {
+                console.log("No patient found with the given ID.");
+                //todo: redirection if not found patient with proper id
+
+            }
+        }
+    },patientID);
+
+}
+
+const removePatient = (req,res) => {
+    let patientID= req.body['idPatient'];
+    patientsRepo.removePatient((err,removalId)=>{
+        if(err){
+            console.log("OH NO ERROR WITH REMOVING PATIENT: "+ err)
+        }else{
+            console.log("Patient with id removed:", removalId);
+            res.redirect('/');
+
+    }},patientID);
+}
+
+module.exports = { showMainPage : showMainPage ,showInitialAddForm:showInitialAddForm, showAddForm : showAddForm,showRemovePage:showRemovePage,removePatient:removePatient}

@@ -45,11 +45,19 @@ const insertOnePatient = function (db){
     REFERENCES blood_type (idBloodType)
 )`
         db.run(createPatientSql);
+        //Here I check if there are record in the database, in order to insert only where there is no exemplary patients in database!
+        const checkIfThereAreRecordsInPatientsTable = `SELECT COUNT(*) AS "count" FROM patient;`
 
-        insertOnePatient(db);
+        db.get(checkIfThereAreRecordsInPatientsTable,[], (err,result)=>{
+            if(err){
+                console.log("Something went wrong with counting rows!")
+            }else{
+                if(result["count"]===0){
+                    insertOnePatient(db);
+                }
+            }
+        });
 
     })
-
-
 
 module.exports = db;

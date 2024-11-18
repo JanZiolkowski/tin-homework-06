@@ -8,7 +8,8 @@ router.get('/',mainController.showMainPage);
 
 router.get('/addPatient',mainController.showInitialAddForm)
 router.get('/editPatient',)
-router.get('/removePatient',)
+router.get('/removePatient',mainController.showRemovePage)
 
 router.post('/addPatient',mainController.showAddForm)
+router.post('/removePatient',mainController.removePatient)
 module.exports = router;
