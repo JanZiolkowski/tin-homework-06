@@ -4,7 +4,7 @@ It covers 6th Task, which is fourth Task from the JavaScript and covers creating
 
 Tutor site: [Emil Wcisło, Msc.](https://users.pja.edu.pl/~ewcislo/)
 
-## Internet Technologies – Lab #5: JavaScript on the backend
+## Internet Technologies – Lab #6: JavaScript on the backend
 
 Assignment A – 10 points
 Implement a server-side application fulfilling the requirements below. You can use pure Node.js or Express.js (recommended). Use your own creativity to complete the "missing" elements of the requirements. Implementations of all requirements can be presented within a single application, with the exception of requirement 1 – which can be done as a separate script, without web interface. Ensure at least basic usability and readability. 
